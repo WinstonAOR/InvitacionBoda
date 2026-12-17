@@ -259,6 +259,36 @@ function selectColorDress(color) {
     });
 }
 
+// --- 6.5 COPIAR NÚMERO DE SINPE MÓVIL ---
+function copySinpe() {
+    const sinpeEl = document.getElementById('sinpe-number');
+    const copyMsg = document.getElementById('sinpe-copied-msg');
+    const copyBtn = document.getElementById('copy-sinpe-btn');
+    if (!sinpeEl) return;
+
+    const cleanNumber = sinpeEl.innerText.replace(/\D/g, '');
+    navigator.clipboard.writeText(cleanNumber).then(() => {
+        if (copyMsg) copyMsg.classList.remove('hidden');
+        if (copyBtn) copyBtn.innerText = "¡Listo!";
+        setTimeout(() => {
+            if (copyMsg) copyMsg.classList.add('hidden');
+            if (copyBtn) copyBtn.innerText = "Copiar";
+        }, 2500);
+    }).catch(() => {
+        // Respaldo en caso de navegadores antiguos
+        const tempInput = document.createElement('input');
+        tempInput.value = cleanNumber;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+        if (copyMsg) copyMsg.classList.remove('hidden');
+        setTimeout(() => {
+            if (copyMsg) copyMsg.classList.add('hidden');
+        }, 2500);
+    });
+}
+
 // --- 7. ANIMACIONES DE DESLIZAMIENTO EN SCROLL ---
 function initScrollAnimations() {
     gsap.utils.toArray('.ticket-card').forEach((card) => {
@@ -391,7 +421,7 @@ initFlightBackground();
 animateFlightBackground();
 
 // --- 10. CONFIGURACIÓN DEL TEMPORIZADOR ---
-const targetDate = new Date(2027, 1, 13, 9, 0, 0).getTime();
+const targetDate = new Date(2027, 1, 13, 13, 30, 0).getTime();
 function updateTimer() {
     const now = new Date().getTime();
     const diff = targetDate - now;
