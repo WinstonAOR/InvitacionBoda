@@ -15,7 +15,7 @@ let targetWhatsAppNumber = "50684031258";
 
 document.addEventListener("DOMContentLoaded", () => {
     // 1. Definir la fecha límite del evento (Ejemplo: 31 de enero de 2027)
-    const RSVP_DEADLINE = new Date("2027-01-31T23:59:59");
+    const RSVP_DEADLINE = new Date("2027-01-14T23:59:59");
     const fechaActual = new Date();
 
     const reservacionContainer = document.getElementById("reservacion-container");
