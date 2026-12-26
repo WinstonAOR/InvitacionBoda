@@ -234,7 +234,7 @@ function selectColorDress(color) {
 
     switch(color) {
         case 'sage':
-            text = "🌿 Verde Olivia: Un tono fresco, elegante y en perfecta sintonía con el entorno.";
+            text = "🌿 Verde Oliva: Un tono fresco, elegante y en perfecta sintonía con el entorno.";
             break;
         case 'lila':
             text = "💜 Lila: Aporta suavidad, romance y encanto a la celebración.";
